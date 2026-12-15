@@ -1,0 +1,21 @@
+This is a full explanation of the code.
+gawk 'NR==1 {print FILENAME}' examplefile.txt >> clean.txt && gawk -i inplace '' examplefile.txt
+gawk is short for GNU AWK.
+It always precedes a GAWK command.
+NR==1 checks if NR is equal to 1. 
+As NR is checking the number of records read, it will only ever be true once: when (G)AWK has only processed the first line of the target file.
+When the second line is read, it increments by one and becomes two.
+This means that it only triggers an action once.
+When the action triggers, it prints the name of the target file (examplefile.txt).
+Usually, it would be sent to sdout.
+However, we can make it append to clean.txt instead of going to sdout with >> (which means append to) clean.txt.
+&& is AND.
+This means that the command on the right is only triggered if the code on the left exited 0.
+When running another command on the same line following AND, you have to begin with (G)AWK again.
+-i loads a library.
+inplace tells it to load the inplace library.
+inplace assumes you are going to use {print} examplefile, or at least something similar.
+'{print}' examplefile.txt writes the contents of examplefile.txt to a temporary file in the same directory, before renaming the temporary file over the original.
+The original file will be gone and erased by the new file with the same name and contents.
+However, putting '' means that it is being told to create a new temporary file in the same directory as examplefile.txt and rename itself over examplefile.txt, but it never writes anything to the temporary file.
+This leads to examplefile.txt being replaced by an empty file with the same name.
